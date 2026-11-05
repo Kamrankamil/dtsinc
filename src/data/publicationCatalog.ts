@@ -3,6 +3,15 @@ export type PublicationRecord = {
   authors: string;
   title: string;
   publishedDate: string;
+  conference?: string;
+  publicationType?: string;
+  authorDetails?: {
+    name: string;
+    affiliation: string;
+    location: string;
+    email: string;
+  }[];
+  researchAreas?: string[];
 };
 
 export type AwardRecord = {
@@ -84,6 +93,48 @@ export const journalPapers: PublicationRecord[] = [
 ];
 
 export const internationalReviewedPapers: PublicationRecord[] = [
+  {
+    serial: 1,
+    authors: "Hironao Takahashi, Asadullah Soomro, Muhammad Kamran, Muhammad Waqar",
+    title:
+      "Wearable-Based Continuous Authentication for Secure Digital Wallets Using Permissioned Blockchain",
+    publishedDate: "October 2026",
+    conference: "IEEE Global Conference on Consumer Electronics (GCCE 2026)",
+    publicationType: "IEEE Conference Paper",
+    authorDetails: [
+      {
+        name: "Hironao Takahashi",
+        affiliation: "Emaan Institute of Management & Science",
+        location: "Karachi, Pakistan",
+        email: "drhiro@dts-1.com",
+      },
+      {
+        name: "Asadullah Soomro",
+        affiliation: "DTS Advanced Research Center Lab",
+        location: "Karachi, Pakistan",
+        email: "asadsoomro951@gmail.com",
+      },
+      {
+        name: "Muhammad Kamran",
+        affiliation: "DTS Advanced Research Center Lab",
+        location: "Karachi, Pakistan",
+        email: "muhammadkamrankhan202@gmail.com",
+      },
+      {
+        name: "Muhammad Waqar",
+        affiliation: "DTS Advanced Research Center Lab",
+        location: "Karachi, Pakistan",
+        email: "waqar.dtsinc@gmail.com",
+      },
+    ],
+    researchAreas: [
+      "Blockchain Technology",
+      "Wearable-Based Continuous Authentication",
+      "Cybersecurity",
+      "Digital Wallet Security",
+      "Permissioned Blockchain",
+    ],
+  },
   {
     serial: 1,
     authors: "Hironao Takahashi, Mubashir Khan, Uzair Lakhani",

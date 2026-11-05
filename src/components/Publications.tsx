@@ -607,18 +607,70 @@ export default function Publications() {
                                   <p className="text-sm leading-6 text-[#c8d4ef]">
                                     {row.title}
                                   </p>
-                                  <p className="text-xs text-[#98a8cb]">
-                                    <span className="text-white/60">
-                                      Authors:
-                                    </span>{" "}
-                                    {row.authors}
-                                  </p>
+                                  {row.conference && (
+                                    <p className="text-xs text-[#98a8cb]">
+                                      <span className="text-white/60">
+                                        Conference:
+                                      </span>{" "}
+                                      {row.conference}
+                                    </p>
+                                  )}
+                                  {row.publicationType && (
+                                    <p className="text-xs text-[#98a8cb]">
+                                      <span className="text-white/60">
+                                        Publication Type:
+                                      </span>{" "}
+                                      {row.publicationType}
+                                    </p>
+                                  )}
+                                  {row.authorDetails ? (
+                                    <div className="space-y-2 pt-1">
+                                      <p className="text-xs font-semibold text-white/60">
+                                        Authors &amp; Affiliations
+                                      </p>
+                                      {row.authorDetails.map((author) => (
+                                        <p
+                                          key={author.email}
+                                          className="text-xs leading-5 text-[#98a8cb]"
+                                        >
+                                          <span className="text-[#c8d4ef]">
+                                            {author.name}
+                                          </span>
+                                          {" — "}
+                                          {author.affiliation},{" "}
+                                          {author.location}
+                                          {" · "}
+                                          <a
+                                            href={`mailto:${author.email}`}
+                                            className="text-[#c8d4ef] hover:text-white"
+                                          >
+                                            {author.email}
+                                          </a>
+                                        </p>
+                                      ))}
+                                    </div>
+                                  ) : (
+                                    <p className="text-xs text-[#98a8cb]">
+                                      <span className="text-white/60">
+                                        Authors:
+                                      </span>{" "}
+                                      {row.authors}
+                                    </p>
+                                  )}
                                   <p className="text-xs text-[#98a8cb]">
                                     <span className="text-white/60">
                                       Published:
                                     </span>{" "}
                                     {row.publishedDate}
                                   </p>
+                                  {row.researchAreas && (
+                                    <p className="text-xs leading-5 text-[#98a8cb]">
+                                      <span className="text-white/60">
+                                        Research Areas:
+                                      </span>{" "}
+                                      {row.researchAreas.join(" · ")}
+                                    </p>
+                                  )}
                                 </motion.div>
                               </td>
                             </tr>

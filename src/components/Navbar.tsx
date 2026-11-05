@@ -11,6 +11,7 @@ import { navLinks } from "@/data/site";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const isPlAiPage = pathname.startsWith("/pl-ai");
 
   return (
     <header className="fixed top-0 z-50 w-full">
@@ -34,7 +35,9 @@ export default function Navbar() {
               prefetch={false}
               className={`text-[14px] font-medium transition-colors hover:text-white ${
                 pathname === item.href
-                  ? "rounded-sm border border-[#cc2e26] px-1.5 py-0.5 text-[#ff6a60] shadow-[0_0_12px_rgba(204,46,38,0.5)]"
+                  ? isPlAiPage
+                    ? "rounded-md border border-violet-400/70 bg-violet-600/35 px-2 py-1 text-violet-100 shadow-[0_0_14px_rgba(139,92,246,0.45)]"
+                    : "rounded-sm border border-[#cc2e26] px-1.5 py-0.5 text-[#ff6a60] shadow-[0_0_12px_rgba(204,46,38,0.5)]"
                   : "text-[#e7edf9]"
               }`}
             >

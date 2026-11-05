@@ -3,6 +3,7 @@ export const navLinks = [
   { label: "About Us", href: "/about" },
   { label: "BlockChain", href: "/blockchain" },
   { label: "Projects", href: "/projects" },
+  { label: "PL-AI", href: "/pl-ai" },
   { label: "Publications", href: "/publications" },
   { label: "Contact", href: "/contact" },
   { label: "CEO", href: "/ceo" },
