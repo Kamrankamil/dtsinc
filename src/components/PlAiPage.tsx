@@ -392,7 +392,7 @@ export default function PlAiPage() {
             </p>
           </div>
           <a
-            href="https://www.youtube.com/"
+            href="https://www.youtube.com/@IICMVTZ"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-[9px] font-bold text-fuchsia-300 transition hover:text-fuchsia-200"
