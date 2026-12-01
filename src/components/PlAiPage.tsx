@@ -187,26 +187,41 @@ const plAiVideos = [
     id: "v_UjdMSOcDM",
     title: "PL-AI Flow Chart",
     description: "Personal Learning Artificial Intelligence working flowchart.",
+    category: "Flowchart",
+    language: "PL-AI",
+    duration: "10:24",
   },
   {
     id: "6AA7Y8KQ1AY",
     title: "Emi — English Version",
     description: "A Personal Learning Artificial Intelligence conversation in English.",
+    category: "English",
+    language: "English",
+    duration: "08:37",
   },
   {
     id: "BDPE9VTO8P0",
     title: "Emi — Japanese Version",
     description: "A Personal Learning Artificial Intelligence conversation in Japanese.",
+    category: "Japanese",
+    language: "Japanese",
+    duration: "08:31",
   },
   {
     id: "cVEXjYW5zWA",
     title: "Grandpa with Kids — Japanese",
     description: "A PL-AI persona conversation with Grandpa and kids in Japanese.",
+    category: "Japanese",
+    language: "Japanese",
+    duration: "09:12",
   },
   {
     id: "WdZWautGTh0",
     title: "Grandpa with Kids — English",
     description: "A PL-AI persona conversation with Grandpa and kids in English.",
+    category: "English",
+    language: "English",
+    duration: "09:05",
   },
 ];
 
@@ -376,35 +391,70 @@ export default function PlAiPage() {
               Explore flowcharts, persona conversations and multilingual demonstrations from the PL-AI project.
             </p>
           </div>
-          <p className="text-[8px] text-indigo-100/50">
-            Videos from Metaverse Trading Zone via YouTube
-          </p>
+          <a
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-[9px] font-bold text-fuchsia-300 transition hover:text-fuchsia-200"
+          >
+            View All Videos <ArrowRight size={12} />
+          </a>
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {plAiVideos.map(({ id, title, description }) => (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {[
+            ["All Videos", "5"],
+            ["Flowchart", "1"],
+            ["English", "2"],
+            ["Japanese", "2"],
+            ["AI Demonstration", "3"],
+          ].map(([label, count], index) => (
+            <span
+              key={label}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[8px] font-semibold ${
+                index === 0
+                  ? "border-fuchsia-400/70 bg-fuchsia-500/20 text-white"
+                  : "border-violet-400/40 bg-[#171548]/80 text-indigo-100/80"
+              }`}
+            >
+              {index === 0 ? <Play size={10} fill="currentColor" /> : index === 1 ? <Workflow size={10} /> : index === 2 ? <span className="rounded border border-indigo-200/50 px-1 text-[7px]">EN</span> : index === 3 ? <span className="rounded border border-indigo-200/50 px-1 text-[7px]">JP</span> : <Sparkles size={10} />}
+              {label} ({count})
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {plAiVideos.map(({ id, title, description, category, language, duration }) => (
             <GlowCard key={id} className="overflow-hidden p-0">
-              <div className="aspect-video bg-[#080d26]">
-                <iframe
-                  className="h-full w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${id}`}
-                  title={title}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-              <div className="p-3">
-                <h3 className="text-[11px] font-bold text-white">{title}</h3>
-                <p className="mt-1 text-[9px] leading-4 text-indigo-100/70">{description}</p>
-                <a
-                  href={`https://youtu.be/${id}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[9px] font-semibold text-fuchsia-300 transition hover:text-fuchsia-200"
+              <a
+                href={`https://youtu.be/${id}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Watch ${title} on YouTube`}
+                className="group block"
+              >
+                <div
+                  className="relative aspect-video overflow-hidden bg-[#080d26] bg-cover bg-center"
+                  style={{ backgroundImage: `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` }}
                 >
-                  Watch on YouTube <ArrowRight size={11} />
-                </a>
-              </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080d26]/85 via-transparent to-[#070a25]/10" />
+                  <span className="absolute left-1/2 top-1/2 flex h-9 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-red-600 text-white shadow-[0_0_18px_rgba(239,68,68,0.65)] transition group-hover:scale-110">
+                    <Play size={19} fill="currentColor" />
+                  </span>
+                  <span className="absolute bottom-1.5 right-1.5 rounded bg-black/80 px-1.5 py-0.5 text-[8px] font-bold text-white">
+                    {duration}
+                  </span>
+                </div>
+                <div className="p-2.5">
+                  <h3 className="text-[10px] font-bold text-white">{title}</h3>
+                  <p className="mt-0.5 min-h-7 text-[8px] leading-3 text-indigo-100/70">{description}</p>
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1">
+                      <span className="rounded bg-violet-500/25 px-1.5 py-0.5 text-[7px] font-semibold text-violet-100">{category}</span>
+                      <span className="rounded bg-indigo-400/20 px-1.5 py-0.5 text-[7px] font-semibold text-indigo-100">{language}</span>
+                    </div>
+                    <span className="shrink-0 text-[8px] font-semibold text-fuchsia-300">Watch on YouTube ↗</span>
+                  </div>
+                </div>
+              </a>
             </GlowCard>
           ))}
         </div>
