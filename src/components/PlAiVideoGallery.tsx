@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Play, Sparkles, Workflow, X } from "lucide-react";
+import { ArrowRight, Play, Workflow, X } from "lucide-react";
 
 type Video = {
   id: string;
@@ -17,13 +17,11 @@ const filters = [
   { label: "Flowchart", value: "Flowchart", icon: "workflow" },
   { label: "English", value: "English", icon: "en" },
   { label: "Japanese", value: "Japanese", icon: "jp" },
-  { label: "AI Demonstration", value: "AI Demonstration", icon: "sparkles" },
 ] as const;
 
 function FilterIcon({ icon }: { icon: (typeof filters)[number]["icon"] }) {
   if (icon === "play") return <Play size={10} fill="currentColor" />;
   if (icon === "workflow") return <Workflow size={10} />;
-  if (icon === "sparkles") return <Sparkles size={10} />;
   return <span className="rounded border border-indigo-200/50 px-1 text-[7px]">{icon.toUpperCase()}</span>;
 }
 
@@ -44,9 +42,7 @@ export default function PlAiVideoGallery({ videos }: { videos: Video[] }) {
         {filters.map(({ label, value, icon }) => {
           const count = value === "all"
             ? videos.length
-            : value === "AI Demonstration"
-              ? videos.length - 2
-              : videos.filter(({ category, language }) => category === value || language === value).length;
+            : videos.filter(({ category, language }) => category === value || language === value).length;
           return (
             <button
               key={value}
