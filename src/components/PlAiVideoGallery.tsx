@@ -120,8 +120,8 @@ export default function PlAiVideoGallery({ videos }: { videos: Video[] }) {
         ))}
       </div>
       {activeVideo && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#020516]/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={activeVideo.title}>
-          <div className="relative my-auto max-h-[calc(100vh-2rem)] w-full max-w-3xl overflow-y-auto rounded-xl border border-violet-300/50 bg-[#0b1230] shadow-[0_0_40px_rgba(139,92,246,0.45)]">
+        <div className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-[#020516]/90 px-4 pb-4 pt-24 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={activeVideo.title}>
+          <div className="relative max-h-[calc(100vh-7rem)] w-full max-w-3xl overflow-y-auto rounded-xl border border-violet-300/50 bg-[#0b1230] shadow-[0_0_40px_rgba(139,92,246,0.45)]">
             <button type="button" onClick={closeVideo} className="absolute right-2 top-2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/50 bg-[#080b25]/95 text-xl font-bold text-white shadow-[0_0_14px_rgba(0,0,0,0.8)] hover:border-fuchsia-300 hover:bg-fuchsia-600" aria-label="Close video">
               <X size={20} strokeWidth={2.5} />
             </button>
