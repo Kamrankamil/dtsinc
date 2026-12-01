@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Play, Workflow, X } from "lucide-react";
 
 type Video = {
@@ -36,6 +36,25 @@ export default function PlAiVideoGallery({ videos }: { videos: Video[] }) {
     [activeFilter, videos],
   );
 
+  useEffect(() => {
+    const handlePopState = () => setActiveVideo(null);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const openVideo = (video: Video) => {
+    window.history.pushState({ plAiVideo: video.id }, "", window.location.href);
+    setActiveVideo(video);
+  };
+
+  const closeVideo = () => {
+    if (window.history.state?.plAiVideo) {
+      window.history.back();
+    } else {
+      setActiveVideo(null);
+    }
+  };
+
   return (
     <>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -69,7 +88,7 @@ export default function PlAiVideoGallery({ videos }: { videos: Video[] }) {
           >
             <button
               type="button"
-              onClick={() => setActiveVideo(video)}
+              onClick={() => openVideo(video)}
               className="group block w-full text-left"
               aria-label={`Play ${video.title}`}
             >
@@ -105,7 +124,7 @@ export default function PlAiVideoGallery({ videos }: { videos: Video[] }) {
           <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-violet-300/50 bg-[#0b1230] shadow-[0_0_40px_rgba(139,92,246,0.45)]">
             <div className="flex items-center justify-between border-b border-violet-300/20 px-3 py-2">
               <h2 className="text-xs font-bold text-white">{activeVideo.title}</h2>
-              <button type="button" onClick={() => setActiveVideo(null)} className="rounded p-1 text-indigo-100/70 hover:bg-white/10 hover:text-white" aria-label="Close video">
+              <button type="button" onClick={closeVideo} className="rounded p-1 text-indigo-100/70 hover:bg-white/10 hover:text-white" aria-label="Close video">
                 <X size={16} />
               </button>
             </div>
