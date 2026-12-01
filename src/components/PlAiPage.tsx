@@ -182,6 +182,34 @@ const faqs = [
   ["Does it prevent deepfakes?", "No system can guarantee that. Identity and behaviour checks could complement other security controls."],
 ];
 
+const plAiVideos = [
+  {
+    id: "v_UjdMSOcDM",
+    title: "PL-AI Flow Chart",
+    description: "Personal Learning Artificial Intelligence working flowchart.",
+  },
+  {
+    id: "6AA7Y8KQ1AY",
+    title: "Emi — English Version",
+    description: "A Personal Learning Artificial Intelligence conversation in English.",
+  },
+  {
+    id: "BDPE9VTO8P0",
+    title: "Emi — Japanese Version",
+    description: "A Personal Learning Artificial Intelligence conversation in Japanese.",
+  },
+  {
+    id: "cVEXjYW5zWA",
+    title: "Grandpa with Kids — Japanese",
+    description: "A PL-AI persona conversation with Grandpa and kids in Japanese.",
+  },
+  {
+    id: "WdZWautGTh0",
+    title: "Grandpa with Kids — English",
+    description: "A PL-AI persona conversation with Grandpa and kids in English.",
+  },
+];
+
 function SectionTitle({
   eyebrow,
   title,
@@ -339,6 +367,48 @@ export default function PlAiPage() {
       </section>
 
       <PlAiVideoFeature />
+
+      <section id="videos" className="scroll-mt-24 border-y border-violet-400/15 py-5">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <SectionTitle eyebrow="PL-AI videos" title="See Personal Learning AI in action." />
+            <p className="mt-2 max-w-2xl text-[10px] leading-4 text-indigo-100/70">
+              Explore flowcharts, persona conversations and multilingual demonstrations from the PL-AI project.
+            </p>
+          </div>
+          <p className="text-[8px] text-indigo-100/50">
+            Videos from Metaverse Trading Zone via YouTube
+          </p>
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {plAiVideos.map(({ id, title, description }) => (
+            <GlowCard key={id} className="overflow-hidden p-0">
+              <div className="aspect-video bg-[#080d26]">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title={title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-3">
+                <h3 className="text-[11px] font-bold text-white">{title}</h3>
+                <p className="mt-1 text-[9px] leading-4 text-indigo-100/70">{description}</p>
+                <a
+                  href={`https://youtu.be/${id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-[9px] font-semibold text-fuchsia-300 transition hover:text-fuchsia-200"
+                >
+                  Watch on YouTube <ArrowRight size={11} />
+                </a>
+              </div>
+            </GlowCard>
+          ))}
+        </div>
+      </section>
 
       <section id="how-it-works" className="scroll-mt-24 grid gap-4 py-5 lg:grid-cols-[0.24fr_0.76fr]">
         <div className="self-center">
